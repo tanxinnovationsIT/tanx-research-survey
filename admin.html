@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>tanX | Admin Dashboard</title>
+
+  <style>
+    :root {
+      --orange: #f4511e;
+      --orange-dark: #df4314;
+      --navy: #071a35;
+      --text: #26364d;
+      --muted: #66758a;
+      --border: #e7e9ed;
+      --background: #f7f8fa;
+      --white: #ffffff;
+      --green: #15945b;
+      --red: #c62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* =========================================
+       LOGIN
+    ========================================= */
+
+    .login-page {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+
+      background:
+        radial-gradient(
+          circle at top right,
+          #fff0e9,
+          transparent 35%
+        ),
+        #f7f8fa;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+
+      background: white;
+
+      border: 1px solid #f1d2c5;
+
+      border-radius: 24px;
+
+      padding: 45px 40px;
+
+      box-shadow:
+        0 25px 70px rgba(7, 26, 53, 0.09);
+    }
+
+    .login-logo {
+      text-align: center;
+
+      font-size: 40px;
+
+      font-weight: 800;
+
+      letter-spacing: -3px;
+
+      margin-bottom: 30px;
+    }
+
+    .login-logo span {
+      color: var(--orange);
+    }
+
+    .login-eyebrow {
+      text-align: center;
+
+      color: var(--orange);
+
+      font-size: 12px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.5px;
+
+      margin-bottom: 10px;
+    }
+
+    .login-card h1 {
+      text-align: center;
+
+      font-size: 30px;
+
+      letter-spacing: -1px;
+
+      margin-bottom: 10px;
+    }
+
+    .login-description {
+      text-align: center;
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      line-height: 1.6;
+
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+
+      color: var(--text);
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      margin-bottom: 7px;
+    }
+
+    .form-group input {
+      width: 100%;
+
+      padding: 14px;
+
+      border: 1px solid #dfe3e8;
+
+      border-radius: 10px;
+
+      outline: none;
+
+      font-size: 14px;
+
+      transition: 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--orange);
+
+      box-shadow:
+        0 0 0 3px rgba(244, 81, 30, 0.08);
+    }
+
+    .login-button {
+      width: 100%;
+
+      margin-top: 5px;
+
+      padding: 14px;
+
+      background: var(--orange);
+
+      color: white;
+
+      border: none;
+
+      border-radius: 10px;
+
+      font-size: 15px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      transition: 0.2s;
+    }
+
+    .login-button:hover {
+      background: var(--orange-dark);
+
+      transform: translateY(-1px);
+    }
+
+    .login-button:disabled {
+      opacity: 0.65;
+
+      cursor: not-allowed;
+
+      transform: none;
+    }
+
+    .login-error {
+      display: none;
+
+      margin-top: 15px;
+
+      padding: 12px;
+
+      background: #fff1f0;
+
+      border: 1px solid #f1c5c1;
+
+      border-radius: 9px;
+
+      color: var(--red);
+
+      font-size: 13px;
+
+      line-height: 1.5;
+    }
+
+    .login-footer {
+      text-align: center;
+
+      color: #8a96a5;
+
+      font-size: 11px;
+
+      margin-top: 25px;
+    }
+
+
+    /* =========================================
+       DASHBOARD
+    ========================================= */
+
+    #dashboardPage {
+      display: none;
+    }
+
+    .header {
+      height: 72px;
+
+      background: white;
+
+      border-bottom: 1px solid var(--border);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 0 35px;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 30px;
+
+      font-weight: 800;
+
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .header-right {
+      display: flex;
+
+      align-items: center;
+
+      gap: 15px;
+    }
+
+    .admin-email {
+      color: var(--muted);
+
+      font-size: 12px;
+    }
+
+    .logout-button {
+      background: #fff1ed;
+
+      color: var(--orange);
+
+      border: none;
+
+      padding: 9px 14px;
+
+      border-radius: 8px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    .logout-button:hover {
+      background: var(--orange);
+
+      color: white;
+    }
+
+    .container {
+      max-width: 1250px;
+
+      margin: auto;
+
+      padding: 35px 25px 70px;
+    }
+
+    .page-title {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+
+      font-size: 12px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.5px;
+
+      margin-bottom: 8px;
+    }
+
+    .page-title h1 {
+      font-size: 34px;
+
+      letter-spacing: -1.5px;
+
+      margin-bottom: 7px;
+    }
+
+    .page-title p {
+      color: var(--muted);
+
+      font-size: 14px;
+    }
+
+    /* =========================================
+       STATISTICS
+    ========================================= */
+
+    .stats {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 18px;
+
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+
+      border: 1px solid var(--border);
+
+      border-radius: 16px;
+
+      padding: 22px;
+
+      box-shadow:
+        0 5px 20px rgba(7, 26, 53, 0.04);
+    }
+
+    .stat-card.orange {
+      border-top: 3px solid var(--orange);
+    }
+
+    .stat-label {
+      color: var(--muted);
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.7px;
+    }
+
+    .stat-number {
+      font-size: 35px;
+
+      font-weight: 800;
+
+      margin-top: 9px;
+    }
+
+    /* =========================================
+       DATA
+    ========================================= */
+
+    .data-card {
+      background: white;
+
+      border: 1px solid var(--border);
+
+      border-radius: 18px;
+
+      overflow: hidden;
+
+      box-shadow:
+        0 5px 25px rgba(7, 26, 53, 0.04);
+    }
+
+    .data-header {
+      padding: 20px 22px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-header h2 {
+      font-size: 18px;
+    }
+
+    .data-header p {
+      color: var(--muted);
+
+      font-size: 12px;
+
+      margin-top: 4px;
+    }
+
+    .export-button {
+      background: var(--orange);
+
+      color: white;
+
+      border: none;
+
+      padding: 10px 16px;
+
+      border-radius: 9px;
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    .export-button:hover {
+      background: var(--orange-dark);
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+
+      border-collapse: collapse;
+
+      min-width: 800px;
+    }
+
+    th {
+      text-align: left;
+
+      background: #fafafa;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.6px;
+
+      padding: 14px 18px;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 16px 18px;
+
+      border-bottom: 1px solid #f0f0f0;
+
+      color: var(--text);
+
+      font-size: 13px;
+    }
+
+    tr:hover td {
+      background: #fffaf7;
+    }
+
+    .respondent-id {
+      font-weight: 800;
+
+      color: var(--navy);
+    }
+
+    .view-button {
+      background: #fff3ed;
+
+      color: var(--orange);
+
+      border: none;
+
+      padding: 7px 12px;
+
+      border-radius: 7px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    .view-button:hover {
+      background: var(--orange);
+
+      color: white;
+    }
+
+    .loading,
+    .empty {
+      padding: 55px;
+
+      text-align: center;
+
+      color: var(--muted);
+
+      font-size: 14px;
+    }
+
+    .empty-icon {
+      font-size: 35px;
+
+      margin-bottom: 10px;
+    }
+
+
+    /* =========================================
+       MODAL
+    ========================================= */
+
+    .modal {
+      display: none;
+
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(7, 26, 53, 0.45);
+
+      z-index: 100;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+
+      border-radius: 18px;
+
+      width: 100%;
+
+      max-width: 650px;
+
+      max-height: 85vh;
+
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 20px 23px;
+
+      border-bottom: 1px solid var(--border);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 20px;
+    }
+
+    .close {
+      background: #f3f4f6;
+
+      color: var(--text);
+
+      border: none;
+
+      width: 35px;
+
+      height: 35px;
+
+      border-radius: 50%;
+
+      padding: 0;
+
+      font-size: 18px;
+
+      cursor: pointer;
+    }
+
+    .modal-content {
+      padding: 23px;
+    }
+
+    .detail {
+      padding: 13px 0;
+
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .detail-label {
+      color: var(--muted);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      color: var(--navy);
+
+      font-size: 14px;
+
+      font-weight: 600;
+    }
+
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 700px) {
+
+      .header {
+        padding: 0 18px;
+      }
+
+      .admin-email {
+        display: none;
+      }
+
+      .container {
+        padding: 25px 14px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .data-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+      }
+
+      .export-button {
+        width: 100%;
+      }
+
+      .login-card {
+        padding: 35px 25px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       LOGIN PAGE
+  ===================================================== -->
+
+  <div
+    class="login-page"
+    id="loginPage">
+
+
+    <div class="login-card">
+
+
+      <div class="login-logo">
+        tan<span>X</span>
+      </div>
+
+
+      <div class="login-eyebrow">
+        SECURE ADMIN ACCESS
+      </div>
+
+
+      <h1>
+        Welcome back
+      </h1>
+
+
+      <p class="login-description">
+
+        Sign in to access the TanX
+        Survey Management Dashboard.
+
+      </p>
+
+
+      <form
+        id="loginForm">
+
+
+        <div class="form-group">
+
+          <label for="email">
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter admin email"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="login-button"
+          id="loginButton">
+
+          Sign In →
+
+        </button>
+
+
+        <div
+          class="login-error"
+          id="loginError">
+        </div>
+
+
+      </form>
+
+
+      <div class="login-footer">
+
+        tanX Innovations · Secure Survey Platform
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       DASHBOARD PAGE
+  ===================================================== -->
+
+  <div
+    id="dashboardPage">
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+
+      <div class="logo">
+        tan<span>X</span>
+      </div>
+
+
+      <div class="header-right">
+
+
+        <div
+          class="admin-email"
+          id="adminEmail">
+        </div>
+
+
+        <button
+          class="logout-button"
+          onclick="logout()">
+
+          Logout
+
+        </button>
+
+
+      </div>
+
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+
+      <div class="page-title">
+
+        <div class="eyebrow">
+          TANX DIGITAL DATA PLATFORM
+        </div>
+
+        <h1>
+          Survey Dashboard
+        </h1>
+
+        <p>
+          Monitor responses and manage collected survey data.
+        </p>
+
+      </div>
+
+
+      <!-- STATISTICS -->
+
+      <div class="stats">
+
+
+        <div class="stat-card orange">
+
+          <div class="stat-label">
+            Total Responses
+          </div>
+
+          <div
+            class="stat-number"
+            id="totalResponses">
+
+            —
+
+          </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Today's Responses
+          </div>
+
+          <div
+            class="stat-number"
+            id="todayResponses">
+
+            —
+
+          </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Latest Response
+          </div>
+
+          <div
+            class="stat-number"
+            id="latestResponse"
+            style="font-size:18px;">
+
+            —
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- RESPONSE TABLE -->
+
+      <section class="data-card">
+
+
+        <div class="data-header">
+
+          <div>
+
+            <h2>
+              Survey Responses
+            </h2>
+
+            <p>
+              Live responses collected from the survey platform.
+            </p>
+
+          </div>
+
+
+          <button
+            class="export-button"
+            onclick="exportCSV()">
+
+            Export CSV ↓
+
+          </button>
+
+        </div>
+
+
+        <div
+          class="table-container"
+          id="tableContainer">
+
+          <div class="loading">
+            Loading responses...
+          </div>
+
+        </div>
+
+
+      </section>
+
+
+    </main>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       RESPONSE MODAL
+  ===================================================== -->
+
+  <div
+    class="modal"
+    id="modal">
+
+
+    <div class="modal-box">
+
+
+      <div class="modal-header">
+
+        <h2>
+          Response Details
+        </h2>
+
+        <button
+          class="close"
+          onclick="closeModal()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <div
+        class="modal-content"
+        id="modalContent">
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+
+  <script type="module">
+
+    import { supabase }
+      from "./supabase.js";
+
+
+    let responses = [];
+
+
+    /*
+    =====================================================
+    LOGIN
+    =====================================================
+    */
+
+    const loginForm =
+      document.getElementById(
+        "loginForm"
+      );
+
+
+    loginForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const email =
+          document.getElementById(
+            "email"
+          ).value.trim();
+
+
+        const password =
+          document.getElementById(
+            "password"
+          ).value;
+
+
+        const button =
+          document.getElementById(
+            "loginButton"
+          );
+
+
+        const errorBox =
+          document.getElementById(
+            "loginError"
+          );
+
+
+        errorBox.style.display =
+          "none";
+
+
+        button.disabled =
+          true;
+
+
+        button.textContent =
+          "Signing in...";
+
+
+        try {
+
+          const {
+            data,
+            error
+          } =
+            await supabase.auth
+              .signInWithPassword({
+
+                email:
+                  email,
+
+                password:
+                  password
+
+              });
+
+
+          if (error) {
+
+            throw error;
+
+          }
+
+
+          showDashboard(
+            data.user
+          );
+
+        }
+
+
+        catch (error) {
+
+          console.error(
+            error
+          );
+
+
+          errorBox.textContent =
+            "Invalid email or password. Please try again.";
+
+
+          errorBox.style.display =
+            "block";
+
+
+          button.disabled =
+            false;
+
+
+          button.textContent =
+            "Sign In →";
+
+        }
+
+      }
+    );
+
+
+    /*
+    =====================================================
+    SHOW DASHBOARD
+    =====================================================
+    */
+
+    function showDashboard(user) {
+
+      document.getElementById(
+        "loginPage"
+      ).style.display =
+        "none";
+
+
+      document.getElementById(
+        "dashboardPage"
+      ).style.display =
+        "block";
+
+
+      document.getElementById(
+        "adminEmail"
+      ).textContent =
+        user.email || "";
+
+
+      loadResponses();
+
+    }
+
+
+    /*
+    =====================================================
+    CHECK EXISTING LOGIN
+    =====================================================
+    */
+
+    async function checkSession() {
+
+      const {
+        data
+      } =
+        await supabase.auth
+          .getSession();
+
+
+      if (
+        data.session
+      ) {
+
+        showDashboard(
+          data.session.user
+        );
+
+      }
+
+    }
+
+
+    /*
+    =====================================================
+    LOGOUT
+    =====================================================
+    */
+
+    window.logout =
+      async function() {
+
+        await supabase.auth
+          .signOut();
+
+
+        document.getElementById(
+          "dashboardPage"
+        ).style.display =
+          "none";
+
+
+        document.getElementById(
+          "loginPage"
+        ).style.display =
+          "flex";
+
+
+        document.getElementById(
+          "password"
+        ).value = "";
+
+      };
+
+
+    /*
+    =====================================================
+    LOAD RESPONSES
+    =====================================================
+    */
+
+    async function loadResponses() {
+
+      const table =
+        document.getElementById(
+          "tableContainer"
+        );
+
+
+      table.innerHTML = `
+
+        <div class="loading">
+          Loading responses...
+        </div>
+
+      `;
+
+
+      try {
+
+        const {
+          data,
+          error
+        } =
+          await supabase
+            .from(
+              "survey_responses"
+            )
+            .select("*")
+            .order(
+              "submitted_at",
+              {
+                ascending: false
+              }
+            );
+
+
+        if (error) {
+
+          throw error;
+
+        }
+
+
+        responses =
+          data || [];
+
+
+        updateStatistics();
+
+        renderTable();
+
+      }
+
+
+      catch (error) {
+
+        console.error(
+          error
+        );
+
+
+        table.innerHTML = `
+
+          <div class="empty">
+
+            <div class="empty-icon">
+              ⚠️
+            </div>
+
+            <p>
+              Unable to load responses.
+            </p>
+
+          </div>
+
+        `;
+
+      }
+
+    }
+
+
+    /*
+    =====================================================
+    STATISTICS
+    =====================================================
+    */
+
+    function updateStatistics() {
+
+      document.getElementById(
+        "totalResponses"
+      ).textContent =
+        responses.length;
+
+
+      const today =
+        new Date()
+          .toISOString()
+          .slice(
+            0,
+            10
+          );
+
+
+      const todayCount =
+        responses.filter(
+          response =>
+            response.submitted_at
+              ?.slice(
+                0,
+                10
+              ) === today
+        ).length;
+
+
+      document.getElementById(
+        "todayResponses"
+      ).textContent =
+        todayCount;
+
+
+      if (
+        responses.length > 0
+      ) {
+
+        const latest =
+          new Date(
+            responses[0]
+              .submitted_at
+          );
+
+
+        document.getElementById(
+          "latestResponse"
+        ).textContent =
+          latest.toLocaleString();
+
+      }
+
+      else {
+
+        document.getElementById(
+          "latestResponse"
+        ).textContent =
+          "No responses";
+
+      }
+
+    }
+
+
+    /*
+    =====================================================
+    RENDER TABLE
+    =====================================================
+    */
+
+    function renderTable() {
+
+      const container =
+        document.getElementById(
+          "tableContainer"
+        );
+
+
+      if (
+        responses.length === 0
+      ) {
+
+        container.innerHTML = `
+
+          <div class="empty">
+
+            <div class="empty-icon">
+              📋
+            </div>
+
+            <p>
+              No survey responses yet.
+            </p>
+
+          </div>
+
+        `;
+
+        return;
+
+      }
+
+
+      let rows = "";
+
+
+      responses.forEach(
+        (response, index) => {
+
+          const answers =
+            response.answers || {};
+
+
+          const respondentId =
+            answers.respondent_id ||
+            "—";
+
+
+          const location =
+            answers.location ||
+            "—";
+
+
+          const gender =
+            answers.gender ||
+            "—";
+
+
+          const ageGroup =
+            answers.age_group ||
+            "—";
+
+
+          const submitted =
+            response.submitted_at
+              ? new Date(
+                  response.submitted_at
+                ).toLocaleString()
+              : "—";
+
+
+          rows += `
+
+            <tr>
+
+              <td>
+                <span class="respondent-id">
+                  ${escapeHTML(
+                    String(
+                      respondentId
+                    )
+                  )}
+                </span>
+              </td>
+
+              <td>
+                ${escapeHTML(
+                  String(
+                    location
+                  )
+                )}
+              </td>
+
+              <td>
+                ${escapeHTML(
+                  String(
+                    gender
+                  )
+                )}
+              </td>
+
+              <td>
+                ${escapeHTML(
+                  String(
+                    ageGroup
+                  )
+                )}
+              </td>
+
+              <td>
+                ${escapeHTML(
+                  String(
+                    submitted
+                  )
+                )}
+              </td>
+
+              <td>
+
+                <button
+                  class="view-button"
+                  onclick="viewResponse(${index})">
+
+                  View
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          `;
+
+        }
+      );
+
+
+      container.innerHTML = `
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>
+                Respondent ID
+              </th>
+
+              <th>
+                Location
+              </th>
+
+              <th>
+                Gender
+              </th>
+
+              <th>
+                Age Group
+              </th>
+
+              <th>
+                Submitted
+              </th>
+
+              <th>
+                Action
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+            ${rows}
+          </tbody>
+
+        </table>
+
+      `;
+
+    }
+
+
+    /*
+    =====================================================
+    VIEW RESPONSE
+    =====================================================
+    */
+
+    window.viewResponse =
+      function(index) {
+
+        const response =
+          responses[index];
+
+
+        const answers =
+          response.answers || {};
+
+
+        let html = "";
+
+
+        Object.entries(
+          answers
+        ).forEach(
+          ([key, value]) => {
+
+            html += `
+
+              <div class="detail">
+
+                <div class="detail-label">
+
+                  ${formatLabel(
+                    key
+                  )}
+
+                </div>
+
+                <div class="detail-value">
+
+                  ${escapeHTML(
+                    String(
+                      value
+                    )
+                  )}
+
+                </div>
+
+              </div>
+
+            `;
+
+          }
+        );
+
+
+        document.getElementById(
+          "modalContent"
+        ).innerHTML =
+          html;
+
+
+        document.getElementById(
+          "modal"
+        ).classList.add(
+          "active"
+        );
+
+      };
+
+
+    /*
+    =====================================================
+    CLOSE MODAL
+    =====================================================
+    */
+
+    window.closeModal =
+      function() {
+
+        document.getElementById(
+          "modal"
+        ).classList.remove(
+          "active"
+        );
+
+      };
+
+
+    /*
+    =====================================================
+    FORMAT LABEL
+    =====================================================
+    */
+
+    function formatLabel(key) {
+
+      if (
+        key.startsWith("q")
+      ) {
+
+        return (
+          "Question " +
+          key.substring(1)
+        );
+
+      }
+
+
+      return key
+        .replace(
+          /_/g,
+          " "
+        )
+        .replace(
+          /\b\w/g,
+          letter =>
+            letter.toUpperCase()
+        );
+
+    }
+
+
+    /*
+    =====================================================
+    ESCAPE HTML
+    =====================================================
+    */
+
+    function escapeHTML(value) {
+
+      return value
+        .replace(
+          /&/g,
+          "&amp;"
+        )
+        .replace(
+          /</g,
+          "&lt;"
+        )
+        .replace(
+          />/g,
+          "&gt;"
+        )
+        .replace(
+          /"/g,
+          "&quot;"
+        )
+        .replace(
+          /'/g,
+          "&#039;"
+        );
+
+    }
+
+
+    /*
+    =====================================================
+    EXPORT CSV
+    =====================================================
+    */
+
+    window.exportCSV =
+      function() {
+
+        if (
+          responses.length === 0
+        ) {
+
+          alert(
+            "There are no responses to export."
+          );
+
+          return;
+
+        }
+
+
+        const headers = [
+
+          "Response ID",
+
+          "Submitted At",
+
+          "Respondent ID",
+
+          "Location",
+
+          "Gender",
+
+          "Age Group",
+
+          "Q1",
+
+          "Q2",
+
+          "Q3",
+
+          "Q4",
+
+          "Q5",
+
+          "Q6",
+
+          "Q7",
+
+          "Q8",
+
+          "Q9",
+
+          "Q10"
+
+        ];
+
+
+        const rows =
+          responses.map(
+            response => {
+
+              const a =
+                response.answers || {};
+
+
+              return [
+
+                response.id,
+
+                response.submitted_at,
+
+                a.respondent_id || "",
+
+                a.location || "",
+
+                a.gender || "",
+
+                a.age_group || "",
+
+                a.q1 || "",
+
+                a.q2 || "",
+
+                a.q3 || "",
+
+                a.q4 || "",
+
+                a.q5 || "",
+
+                a.q6 || "",
+
+                a.q7 || "",
+
+                a.q8 || "",
+
+                a.q9 || "",
+
+                a.q10 || ""
+
+              ];
+
+            }
+          );
+
+
+        let csv =
+          headers.join(",") +
+          "\n";
+
+
+        rows.forEach(
+          row => {
+
+            csv +=
+
+              row
+                .map(
+                  value =>
+                    `"${String(
+                      value
+                    ).replace(
+                      /"/g,
+                      '""'
+                    )}"`
+                )
+                .join(",") +
+
+              "\n";
+
+          }
+        );
+
+
+        const blob =
+          new Blob(
+            [csv],
+            {
+              type:
+                "text/csv;charset=utf-8;"
+            }
+          );
+
+
+        const url =
+          URL.createObjectURL(
+            blob
+          );
+
+
+        const link =
+          document.createElement(
+            "a"
+          );
+
+
+        link.href =
+          url;
+
+
+        link.download =
+          "tanx-survey-responses.csv";
+
+
+        link.click();
+
+
+        URL.revokeObjectURL(
+          url
+        );
+
+      };
+
+
+    /*
+    =====================================================
+    START
+    =====================================================
+    */
+
+    checkSession();
+
+  </script>
+
+</body>
+</html>

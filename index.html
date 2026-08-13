@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>tanX | Digital Survey Platform</title>
+
+  <style>
+    :root {
+      --orange: #f4511e;
+      --orange-dark: #df4314;
+      --navy: #071a35;
+      --text: #26364d;
+      --muted: #66758a;
+      --border: #f2cbbb;
+      --light-orange: #fff6f1;
+      --background: #fafafa;
+      --white: #ffffff;
+      --green: #15945b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(#f3d8ce 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.35;
+    }
+
+    /* ================= HEADER ================= */
+
+    .topbar {
+      max-width: 1180px;
+      margin: auto;
+      padding: 24px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: var(--navy);
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .badge {
+      border: 1px solid #f5bca7;
+      color: var(--orange);
+      background: white;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+
+    /* ================= MAIN ================= */
+
+    .container {
+      max-width: 950px;
+      margin: 30px auto 70px;
+      padding: 0 20px;
+    }
+
+    /* ================= HERO ================= */
+
+    .welcome {
+      background:
+        linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #fffaf7 100%
+        );
+
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 60px 35px;
+      text-align: center;
+
+      box-shadow:
+        0 20px 60px rgba(7, 26, 53, 0.07);
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      margin-bottom: 15px;
+    }
+
+    .welcome h1 {
+      font-size: clamp(38px, 6vw, 60px);
+      line-height: 1.03;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .welcome h1 span {
+      color: var(--orange);
+    }
+
+    .welcome p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* ================= FEATURES ================= */
+
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px auto 0;
+    }
+
+    .feature {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      background: white;
+      color: #52647a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ================= BUTTON ================= */
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 14px 25px;
+      transition: 0.2s ease;
+    }
+
+    .primary {
+      background: var(--orange);
+      color: white;
+      box-shadow:
+        0 8px 20px rgba(244, 81, 30, 0.22);
+    }
+
+    .primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-1px);
+    }
+
+    .start-button {
+      margin-top: 30px;
+    }
+
+    /* ================= SURVEY ================= */
+
+    .survey {
+      display: none;
+      margin-top: 25px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 35px;
+
+      box-shadow:
+        0 20px 60px rgba(7, 26, 53, 0.07);
+    }
+
+    .survey-header {
+      margin-bottom: 30px;
+    }
+
+    .survey-header h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .survey-header p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ================= RESPONDENT INFO ================= */
+
+    .respondent-box {
+      background: #fff9f5;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .respondent-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      color: #52647a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid #dfe4ea;
+      border-radius: 10px;
+      background: white;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--orange);
+      box-shadow:
+        0 0 0 3px rgba(244, 81, 30, 0.08);
+    }
+
+    /* ================= QUESTIONS ================= */
+
+    .question {
+      padding: 26px 0;
+      border-bottom:
+        1px solid #edf0f3;
+    }
+
+    .question:last-child {
+      border-bottom: none;
+    }
+
+    .question-number {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .question-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    /* ================= OPTIONS ================= */
+
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      border: 1px solid #dfe4ea;
+      border-radius: 11px;
+      padding: 14px 15px;
+
+      cursor: pointer;
+      background: white;
+
+      transition: 0.2s ease;
+    }
+
+    .option:hover {
+      border-color: var(--orange);
+      background: var(--light-orange);
+    }
+
+    .option.selected {
+      border-color: var(--orange);
+      background: var(--light-orange);
+
+      box-shadow:
+        0 0 0 2px rgba(244, 81, 30, 0.06);
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--orange);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option span {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    /* ================= SUBMIT ================= */
+
+    .submit-area {
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top:
+        1px solid #edf0f3;
+      text-align: center;
+    }
+
+    .submit-area p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .submit-button {
+      min-width: 230px;
+    }
+
+    .submit-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* ================= ERROR ================= */
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .error-message {
+      background: #fff1f0;
+      color: #b42318;
+      border: 1px solid #f5c2be;
+    }
+
+    /* ================= SUCCESS ================= */
+
+    .success {
+      display: none;
+      margin-top: 25px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 60px 30px;
+      text-align: center;
+
+      box-shadow:
+        0 20px 60px rgba(7, 26, 53, 0.07);
+    }
+
+    .success-icon {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 20px;
+
+      border-radius: 50%;
+      background: #eaf9f1;
+      color: var(--green);
+
+      display: grid;
+      place-items: center;
+
+      font-size: 35px;
+      font-weight: 900;
+    }
+
+    .success h2 {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .success p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      background: var(--orange);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    footer strong {
+      font-size: 18px;
+    }
+
+    footer p {
+      margin-top: 6px;
+      opacity: 0.85;
+      font-size: 13px;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 650px) {
+
+      .topbar {
+        padding: 18px 15px;
+      }
+
+      .badge {
+        display: none;
+      }
+
+      .container {
+        padding: 0 12px;
+        margin-top: 15px;
+      }
+
+      .welcome {
+        padding: 42px 20px;
+        border-radius: 20px;
+      }
+
+      .welcome h1 {
+        font-size: 40px;
+        letter-spacing: -2px;
+      }
+
+      .survey {
+        padding: 22px 17px;
+        border-radius: 20px;
+      }
+
+      .survey-header h2 {
+        font-size: 27px;
+      }
+
+      .question-title {
+        font-size: 17px;
+      }
+
+      .respondent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option {
+        padding: 13px;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="topbar">
+
+    <div class="logo">
+      tan<span>X</span>
+    </div>
+
+    <div class="badge">
+      DIGITAL SURVEY PLATFORM
+    </div>
+
+  </header>
+
+
+  <main class="container">
+
+
+    <!-- LANDING PAGE -->
+
+    <section
+      class="welcome"
+      id="welcome">
+
+      <div class="eyebrow">
+        TANX DIGITAL DATA COLLECTION
+      </div>
+
+      <h1>
+        Capture data.<br>
+        <span>Understand outcomes.</span>
+      </h1>
+
+      <p>
+        A flexible digital platform for collecting
+        structured survey data, programme feedback,
+        participant responses and impact information.
+      </p>
+
+
+      <div class="features">
+
+        <div class="feature">
+          Digital Data Collection
+        </div>
+
+        <div class="feature">
+          Secure Response Storage
+        </div>
+
+        <div class="feature">
+          Custom Questionnaires
+        </div>
+
+        <div class="feature">
+          Reporting Ready
+        </div>
+
+      </div>
+
+
+      <div class="start-button">
+
+        <button
+          class="primary"
+          onclick="startSurvey()">
+
+          Start Survey →
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SURVEY -->
+
+    <section
+      class="survey"
+      id="survey">
+
+
+      <div class="survey-header">
+
+        <div class="eyebrow">
+          DIGITAL QUESTIONNAIRE
+        </div>
+
+        <h2>
+          Survey Questionnaire
+        </h2>
+
+        <p>
+          Please complete the following questions.
+          All required responses are captured digitally
+          for analysis and reporting.
+        </p>
+
+      </div>
+
+
+      <!-- RESPONDENT INFORMATION -->
+
+      <div class="respondent-box">
+
+        <div class="section-label">
+          RESPONDENT INFORMATION
+        </div>
+
+
+        <div class="respondent-grid">
+
+
+          <div class="field">
+
+            <label>
+              Respondent ID
+
+              <input
+                id="respondentId"
+                type="text"
+                placeholder="e.g. RESP-001">
+
+            </label>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Location
+
+              <input
+                id="location"
+                type="text"
+                placeholder="e.g. Bhopal">
+
+            </label>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Gender
+
+              <select id="gender">
+
+                <option value="">
+                  Select
+                </option>
+
+                <option value="Male">
+                  Male
+                </option>
+
+                <option value="Female">
+                  Female
+                </option>
+
+                <option value="Other">
+                  Other
+                </option>
+
+                <option value="Prefer not to say">
+                  Prefer not to say
+                </option>
+
+              </select>
+
+            </label>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Age Group
+
+              <select id="ageGroup">
+
+                <option value="">
+                  Select
+                </option>
+
+                <option value="Below 18">
+                  Below 18
+                </option>
+
+                <option value="18–24">
+                  18–24
+                </option>
+
+                <option value="25–34">
+                  25–34
+                </option>
+
+                <option value="35–44">
+                  35–44
+                </option>
+
+                <option value="45 and above">
+                  45 and above
+                </option>
+
+              </select>
+
+            </label>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <!-- QUESTIONS -->
+
+      <div id="questionsContainer"></div>
+
+
+      <!-- SUBMIT -->
+
+      <div class="submit-area">
+
+        <p>
+          Please review your answers before submitting.
+        </p>
+
+        <button
+          class="primary submit-button"
+          id="submitButton"
+          onclick="submitSurvey()">
+
+          Submit Survey →
+
+        </button>
+
+
+        <div
+          id="errorMessage"
+          class="message error-message">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SUCCESS -->
+
+    <section
+      class="success"
+      id="success">
+
+      <div class="success-icon">
+        ✓
+      </div>
+
+      <h2>
+        Thank You!
+      </h2>
+
+      <p>
+        Your response has been successfully recorded.
+        <br>
+        Thank you for participating in this survey.
+      </p>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <strong>
+      tanX Innovations
+    </strong>
+
+    <p>
+      Digital Survey & Data Collection Platform
+    </p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script type="module">
+
+    import { supabase } from "./supabase.js";
+
+
+    /*
+    =====================================================
+    DEMO QUESTIONS
+
+    These are temporary demonstration questions.
+
+    Later, replace these with the client's actual
+    questionnaire.
+    =====================================================
+    */
+
+    const questions = [
+
+      {
+        id: "q1",
+
+        text:
+          "How often do you use digital or online services?",
+
+        options: [
+          "Very frequently",
+          "Frequently",
+          "Sometimes",
+          "Rarely",
+          "Never"
+        ]
+      },
+
+
+      {
+        id: "q2",
+
+        text:
+          "How satisfied are you with the services you currently receive?",
+
+        options: [
+          "Very Dissatisfied",
+          "Dissatisfied",
+          "Neutral",
+          "Satisfied",
+          "Very Satisfied"
+        ]
+      },
+
+
+      {
+        id: "q3",
+
+        text:
+          "The programme or service has improved my knowledge or awareness.",
+
+        options: [
+          "Strongly Disagree",
+          "Disagree",
+          "Neutral",
+          "Agree",
+          "Strongly Agree"
+        ]
+      },
+
+
+      {
+        id: "q4",
+
+        text:
+          "The programme or service has helped improve my skills or capabilities.",
+
+        options: [
+          "Strongly Disagree",
+          "Disagree",
+          "Neutral",
+          "Agree",
+          "Strongly Agree"
+        ]
+      },
+
+
+      {
+        id: "q5",
+
+        text:
+          "The information or support provided was relevant to my needs.",
+
+        options: [
+          "Strongly Disagree",
+          "Disagree",
+          "Neutral",
+          "Agree",
+          "Strongly Agree"
+        ]
+      },
+
+
+      {
+        id: "q6",
+
+        text:
+          "I found the programme or service easy to access and use.",
+
+        options: [
+          "Strongly Disagree",
+          "Disagree",
+          "Neutral",
+          "Agree",
+          "Strongly Agree"
+        ]
+      },
+
+
+      {
+        id: "q7",
+
+        text:
+          "The programme or service has created a positive change for me.",
+
+        options: [
+          "Strongly Disagree",
+          "Disagree",
+          "Neutral",
+          "Agree",
+          "Strongly Agree"
+        ]
+      },
+
+
+      {
+        id: "q8",
+
+        text:
+          "I would recommend this programme or service to others.",
+
+        options: [
+          "Definitely No",
+          "Probably No",
+          "Not Sure",
+          "Probably Yes",
+          "Definitely Yes"
+        ]
+      },
+
+
+      {
+        id: "q9",
+
+        text:
+          "How would you rate your overall experience?",
+
+        options: [
+          "Very Poor",
+          "Poor",
+          "Average",
+          "Good",
+          "Excellent"
+        ]
+      },
+
+
+      {
+        id: "q10",
+
+        text:
+          "Overall, how useful was this programme or service to you?",
+
+        options: [
+          "Not Useful",
+          "Slightly Useful",
+          "Moderately Useful",
+          "Very Useful",
+          "Extremely Useful"
+        ]
+      }
+
+    ];
+
+
+    /*
+    =====================================================
+    ANSWERS
+    =====================================================
+    */
+
+    const answers = {};
+
+
+    /*
+    =====================================================
+    START SURVEY
+    =====================================================
+    */
+
+    window.startSurvey = function () {
+
+      document.getElementById(
+        "welcome"
+      ).style.display = "none";
+
+
+      document.getElementById(
+        "survey"
+      ).style.display = "block";
+
+
+      renderQuestions();
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    };
+
+
+    /*
+    =====================================================
+    RENDER QUESTIONS
+    =====================================================
+    */
+
+    function renderQuestions() {
+
+      const container =
+        document.getElementById(
+          "questionsContainer"
+        );
+
+
+      container.innerHTML = "";
+
+
+      questions.forEach(
+        (question, index) => {
+
+          const questionDiv =
+            document.createElement(
+              "div"
+            );
+
+
+          questionDiv.className =
+            "question";
+
+
+          const number =
+            document.createElement(
+              "div"
+            );
+
+
+          number.className =
+            "question-number";
+
+
+          number.textContent =
+            `QUESTION ${String(
+              index + 1
+            ).padStart(2, "0")}`;
+
+
+          const title =
+            document.createElement(
+              "div"
+            );
+
+
+          title.className =
+            "question-title";
+
+
+          title.textContent =
+            question.text;
+
+
+          const options =
+            document.createElement(
+              "div"
+            );
+
+
+          options.className =
+            "options";
+
+
+          question.options.forEach(
+            option => {
+
+              const label =
+                document.createElement(
+                  "label"
+                );
+
+
+              label.className =
+                "option";
+
+
+              const radio =
+                document.createElement(
+                  "input"
+                );
+
+
+              radio.type =
+                "radio";
+
+
+              radio.name =
+                question.id;
+
+
+              radio.value =
+                option;
+
+
+              const text =
+                document.createElement(
+                  "span"
+                );
+
+
+              text.textContent =
+                option;
+
+
+              radio.addEventListener(
+                "change",
+                function () {
+
+                  answers[
+                    question.id
+                  ] = option;
+
+
+                  options
+                    .querySelectorAll(
+                      ".option"
+                    )
+                    .forEach(
+                      item => {
+
+                        item.classList.remove(
+                          "selected"
+                        );
+
+                      }
+                    );
+
+
+                  label.classList.add(
+                    "selected"
+                  );
+
+                }
+              );
+
+
+              label.appendChild(
+                radio
+              );
+
+
+              label.appendChild(
+                text
+              );
+
+
+              options.appendChild(
+                label
+              );
+
+            }
+          );
+
+
+          questionDiv.appendChild(
+            number
+          );
+
+
+          questionDiv.appendChild(
+            title
+          );
+
+
+          questionDiv.appendChild(
+            options
+          );
+
+
+          container.appendChild(
+            questionDiv
+          );
+
+        }
+      );
+
+    }
+
+
+    /*
+    =====================================================
+    SUBMIT SURVEY
+    =====================================================
+    */
+
+    window.submitSurvey =
+      async function () {
+
+        const errorBox =
+          document.getElementById(
+            "errorMessage"
+          );
+
+
+        const submitButton =
+          document.getElementById(
+            "submitButton"
+          );
+
+
+        errorBox.style.display =
+          "none";
+
+
+        /*
+        ---------------------------------------------
+        RESPONDENT INFORMATION
+        ---------------------------------------------
+        */
+
+        const respondentId =
+          document.getElementById(
+            "respondentId"
+          ).value.trim();
+
+
+        const location =
+          document.getElementById(
+            "location"
+          ).value.trim();
+
+
+        const gender =
+          document.getElementById(
+            "gender"
+          ).value;
+
+
+        const ageGroup =
+          document.getElementById(
+            "ageGroup"
+          ).value;
+
+
+        /*
+        ---------------------------------------------
+        CHECK RESPONDENT INFORMATION
+        ---------------------------------------------
+        */
+
+        if (
+          !respondentId ||
+          !location ||
+          !gender ||
+          !ageGroup
+        ) {
+
+          errorBox.textContent =
+            "Please complete all respondent information before submitting.";
+
+
+          errorBox.style.display =
+            "block";
+
+
+          document
+            .querySelector(
+              ".respondent-box"
+            )
+            .scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+
+
+          return;
+
+        }
+
+
+        /*
+        ---------------------------------------------
+        CHECK QUESTIONS
+        ---------------------------------------------
+        */
+
+        const unanswered =
+          questions.filter(
+            question =>
+              !answers[
+                question.id
+              ]
+          );
+
+
+        if (
+          unanswered.length > 0
+        ) {
+
+          errorBox.textContent =
+            `Please answer all questions. ${
+              unanswered.length
+            } question${
+              unanswered.length > 1
+                ? "s are"
+                : " is"
+            } still unanswered.`;
+
+
+          errorBox.style.display =
+            "block";
+
+
+          unanswered[0] &&
+            document
+              .querySelector(
+                `[name="${unanswered[0].id}"]`
+              )
+              ?.closest(
+                ".question"
+              )
+              ?.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+              });
+
+
+          return;
+
+        }
+
+
+        /*
+        ---------------------------------------------
+        DISABLE SUBMIT
+        ---------------------------------------------
+        */
+
+        submitButton.disabled =
+          true;
+
+
+        submitButton.textContent =
+          "Submitting...";
+
+
+        try {
+
+          /*
+          -------------------------------------------
+          CREATE RESPONSE OBJECT
+          -------------------------------------------
+          */
+
+          const responseData = {
+
+            respondent_id:
+              respondentId,
+
+            location:
+              location,
+
+            gender:
+              gender,
+
+            age_group:
+              ageGroup,
+
+            ...answers
+
+          };
+
+
+          /*
+          -------------------------------------------
+          SAVE TO SUPABASE
+          -------------------------------------------
+          */
+
+          const {
+            error
+          } =
+            await supabase
+              .from(
+                "survey_responses"
+              )
+              .insert({
+
+                answers:
+                  responseData
+
+              });
+
+
+          /*
+          -------------------------------------------
+          CHECK DATABASE ERROR
+          -------------------------------------------
+          */
+
+          if (error) {
+
+            throw error;
+
+          }
+
+
+          /*
+          -------------------------------------------
+          SUCCESS
+          -------------------------------------------
+          */
+
+          document.getElementById(
+            "survey"
+          ).style.display =
+            "none";
+
+
+          document.getElementById(
+            "success"
+          ).style.display =
+            "block";
+
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+
+
+        }
+
+
+        catch (error) {
+
+          console.error(
+            "Supabase error:",
+            error
+          );
+
+
+          errorBox.textContent =
+            "We couldn't submit your response. Please try again.";
+
+
+          errorBox.style.display =
+            "block";
+
+
+          submitButton.disabled =
+            false;
+
+
+          submitButton.textContent =
+            "Submit Survey →";
+
+        }
+
+      };
+
+
+    /*
+    =====================================================
+    CONSOLE MESSAGE
+    =====================================================
+    */
+
+    console.log(
+      "tanX Digital Survey Platform loaded successfully."
+    );
+
+  </script>
+
+</body>
+</html>
